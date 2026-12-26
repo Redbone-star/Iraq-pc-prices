@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PC prices in Iraq</title>
+<meta name="claude:search" content="A demo price comparison store for computer parts in Iraq. Browse categories, search, filter by brand and price, and tap a product to see each store’s price. It holds computer part prices from Global Iraq and AL-NABAA, copied in December 2026.">
+<style>
+:root{--bg:#eef2f3;--card:#fff;--ink:#132a33;--mute:#526a73;--line:#cbd8dc;--a:#0b6e75;--on:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1b20;--card:#16282f;--ink:#e6f0f2;--mute:#9fb6be;--line:#2b434c;--a:#5cc6cc;--on:#06282b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1b20;--card:#16282f;--ink:#e6f0f2;--mute:#9fb6be;--line:#2b434c;--a:#5cc6cc;--on:#06282b;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:14px}
+h1{margin:0;font-size:1.5rem}
+p{color:var(--mute);margin:4px 0 10px}
+input,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;min-width:0}
+#q{width:100%;box-sizing:border-box}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0}
+nav button{flex:0 0 auto;white-space:nowrap;border-radius:20px;padding:10px 16px}
+.f select{padding:10px 2px;font-size:13px}
+button[aria-pressed=true]{background:var(--a);color:var(--on);border-color:var(--a)}
+.f{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px}
+#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+#g button{text-align:start;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+strong{color:var(--a);font-size:1.05rem}
+small{display:block;color:var(--mute)}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);width:min(90vw,420px)}
+dialog::backdrop{background:#0008}
+li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+ul{list-style:none;padding:0}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+.tabs button{flex:1;border:0}
+main{padding-bottom:80px}
+.drop{color:var(--a);font-weight:700}
+svg{width:100%;height:auto}
+[hidden]{display:none!important}
+#d{max-height:85vh}
+.o{display:block}.o div{display:flex;justify-content:space-between}
+.box{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}
+.best{border:2px solid var(--a)}
+.go{display:block;text-align:center;padding:10px;margin-top:8px;border-radius:24px;background:var(--a);color:var(--on);font-weight:700;text-decoration:none}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.g2 .box{margin:0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+s{color:var(--mute)}
+.tabs button{padding:10px 0;font-size:13px}
+.f input{width:100%;box-sizing:border-box}
+select#cw{width:100%}
+.wide{width:100%;text-align:start}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+td,th{border-bottom:1px solid var(--line);padding:6px;text-align:start;font-size:13px}
+.line{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:start;padding:12px 2px}
+.line:last-child{border:0}
+.line small{display:inline}
+img{max-width:100%}
+#g img,.hero{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:8px}
+.hero{max-height:320px}
+</style>
+</head>
+<body>
+<div style="max-width:900px;margin:auto;padding:10px 14px 0;text-align:end"><button id="lang">عربي</button></div>
+<main id="home">
+<h1>PC prices in Iraq</h1>
+<p>Prices copied from both stores in December 2026. They don’t update yet.</p>
+<input id="q" type="search" placeholder="Search products" aria-label="Search products">
+<button class="go" id="bld" style="width:100%;border:0;margin:8px 0">Build a PC</button>
+<nav id="cats" aria-label="Categories"></nav>
+<nav id="subs" aria-label="Subcategories"></nav>
+<div class="f">
+<select id="b" aria-label="Brand"></select>
+<select id="s" aria-label="Store"><option value="">All stores</option><option>Global Iraq</option><option>AL-NABAA</option></select>
+<select id="ch" aria-label="Chip"></select><select id="mem" aria-label="Memory"></select><input id="lo" type="number" inputmode="numeric" aria-label="Minimum price"><input id="hi" type="number" inputmode="numeric" aria-label="Maximum price">
+</div>
+<select id="o" aria-label="Sort by"><option value="">Best match</option><option value="lo">Lowest price</option><option value="hi">Highest price</option><option value="off">Below typical</option><option value="n">Most stores</option></select>
+<p id="count"></p>
+<div id="st" hidden></div>
+<div id="g"></div>
+
+<div class="tabs" id="tabs"></div>
+</main>
+<main id="pg" hidden></main>
+<script>
+const GR={"PC Components":["Graphics Cards","Processors","Memory (RAM)","Motherboards","Bundles (Board + CPU)","SSD","Hard Drives","Power Supplies","PC Cases","CPU Coolers","Case Fans","Thermal Paste & Pads","Case Accessories & Mods"],"Monitors & Peripherals":["Keyboards","Mice","Headsets & Earphones","Keyboard + Mouse Combos","Mouse Pads","Keyboard & Mouse Accessories","Controllers & Wheels","Microphones","Webcams","Speakers","Streaming & Capture","Monitors"],"Laptops & PCs":["Laptops","Desktop PCs","Gaming PCs","Tablets & e-Readers"],"Consoles & Gaming":["Console & Controller Accessories","Consoles & Handhelds","Games & Gift Cards","Gaming Chairs","Desks & Stands"],"TV & Home Entertainment":["TVs","Projectors & Screens","TV Boxes, Receivers & Streaming","Sound Systems & Home Theater"],"Networking":["Network Switches","Routers, Mesh & Access Points","Network Cards & Adapters","NAS & Storage Servers","Network Accessories"],"Printing, Security & Software":["Printers, Scanners & Ink","3D Printing","Security Cameras & Smart Home","Software & Licenses"],"Accessories & More":["External Storage & Flash","Cables, Chargers & Adapters","Laptop Accessories","UPS & Power","Other"]};
+const tree=Object.fromEntries(Object.values(GR).flat().map(c=>[c,c==="Graphics Cards"?["NVIDIA","AMD"]:c==="Processors"?["Intel","AMD"]:[]]));
+// category, subcategory, brand, name, prices for stores A, B, C (0 = not sold)
+const P=`Graphics cards|NVIDIA|MSI|RTX 5070 Shadow 2X OC 12GB|1500000|1675000
+Graphics cards|NVIDIA|MSI|RTX 5050 Shadow 2X OC 8GB|615000|662000
+Graphics cards|NVIDIA|MSI|RTX 5060 Gaming OC 8GB (check version)|825000|979000
+Graphics cards|NVIDIA|MSI|RTX 5050 Gaming OC 8GB|0|690000
+Graphics cards|NVIDIA|MSI|RTX 3050 Ventus 2X E 6GB|0|547000
+Graphics cards|NVIDIA|MSI|RTX 3050 Ventus 2X XS 8GB|0|749000
+Graphics cards|NVIDIA|MSI|RTX 3060 Ventus 2X 12GB|0|935000
+Graphics cards|NVIDIA|MSI|RTX 5060 Ventus 2X OC 8GB|0|962000
+Graphics cards|NVIDIA|MSI|RTX 5060 Ti Ventus 2X OC Plus 8GB|0|1100000
+Graphics cards|NVIDIA|MSI|RTX 5060 Ti Ventus 2X OC Plus 16GB|0|1612000
+Graphics cards|NVIDIA|MSI|RTX 5070 Ventus 2X OC 12GB|0|1685000
+Graphics cards|NVIDIA|MSI|RTX 5070 Shadow 3X OC 12GB|0|1767000
+Graphics cards|NVIDIA|MSI|RTX 5080 Shadow 3X OC 16GB|2925000|0
+Graphics cards|NVIDIA|MSI|RTX 5080 Ventus 3X OC 16GB|3000000|0
+Graphics cards|NVIDIA|MSI|RTX 5090 Gaming Trio OC 32GB|14500000|0
+Graphics cards|NVIDIA|MSI|RTX 5090 Lightning Z 32GB|16980000|0
+Graphics cards|NVIDIA|Gigabyte|GT 710 2GB|0|87000
+Graphics cards|NVIDIA|Gigabyte|RTX 5060 Eagle OC Ice 8GB|0|936000
+Graphics cards|NVIDIA|Gigabyte|RTX 5060 Ti Windforce 16GB|0|1598000
+Graphics cards|NVIDIA|Gigabyte|RTX 5060 Ti Eagle OC Ice 16GB|0|1630000
+Graphics cards|NVIDIA|Gigabyte|RTX 5070 Eagle OC SFF 12GB|0|1720000
+Graphics cards|NVIDIA|Gigabyte|RTX 5080 Windforce OC SFF 16GB|2950000|0
+Graphics cards|NVIDIA|Gigabyte|RTX 5090 Windforce OC 32GB|0|13900000
+Graphics cards|NVIDIA|Gigabyte|RTX 5090 Gaming OC 32GB|0|14000000
+Graphics cards|NVIDIA|ASUS|Dual RTX 5050 OC 8GB|615000|0
+Graphics cards|NVIDIA|ASUS|Dual RTX 5060 OC White 8GB|810000|0
+Graphics cards|NVIDIA|ASUS|Prime RTX 5060 OC 8GB|835000|0
+Graphics cards|NVIDIA|ASUS|Dual RTX 5060 Ti OC 8GB|925000|0
+Graphics cards|NVIDIA|ASUS|Dual RTX 5070 OC 12GB|1500000|0
+Graphics cards|NVIDIA|ASUS|Prime RTX 5070 OC 12GB|1600000|0
+Graphics cards|AMD|ASUS|Prime RX 9070 OC 16GB|1285000|0
+Graphics cards|AMD|ASUS|Prime RX 9070 XT OC 16GB|1425000|0
+Graphics cards|AMD|ASUS|Prime RX 9070 XT OC White 16GB|1425000|0
+Graphics cards|AMD|Sapphire|Pulse RX 9060 XT 16GB|900000|0
+Graphics cards|AMD|Sapphire|Pulse RX 9070 XT 16GB|1420000|0
+Graphics cards|NVIDIA|PNY|RTX 5060 Dual Fan 8GB|775000|0
+Graphics cards|NVIDIA|PNY|RTX 5060 Ti Dual Fan OC 8GB|910000|0
+Graphics cards|NVIDIA|PNY|RTX 5070 Ti OC 16GB|2175000|0
+Graphics cards|NVIDIA|PNY|RTX 5080 Triple 16GB|2900000|0
+Graphics cards|NVIDIA|PNY|RTX 5080 Triple OC 16GB|2940000|0
+Graphics cards|NVIDIA|PNY|RTX A1000 8GB|0|1209000
+Graphics cards|NVIDIA|PNY|RTX PRO2000 16GB|0|1600000
+Graphics cards|NVIDIA|PNY|RTX 2000 Ada 16GB|0|1946000
+Graphics cards|NVIDIA|PNY|RTX 4000 Ada 20GB|0|3903000
+Graphics cards|NVIDIA|Palit|RTX 5060 Ti Dual 8GB|900000|0
+Graphics cards|NVIDIA|Palit|RTX 5060 Ti Infinity 3X 16GB|1290000|0
+Graphics cards|NVIDIA|Palit|RTX 5060 Ti Infinity 3X OC 16GB|1310000|0
+Graphics cards|NVIDIA|Palit|RTX 5070 Infinity 3X 12GB|1500000|0
+Graphics cards|NVIDIA|Palit|RTX 5080 GamingPro 16GB|2925000|0
+Graphics cards|NVIDIA|Palit|RTX 5080 GamingPro OC 16GB|2975000|0
+Processors|AMD|AMD|Ryzen 7 7800X3D (box)|460000|0
+Monitors||Dahua|LM24-B221YS 24″ 144Hz|140000|0
+Monitors||AOC|24G2ZE 24″ 240Hz|225000|0
+Monitors||AOC|Q32G3SE 32″ 2K|385000|0
+Monitors||Lenovo|L22i-40 21.5″|0|185000
+Monitors||LG|24GS60F-B 24″ 180Hz|0|259000
+Monitors||Samsung|Odyssey G5 27″ QHD|0|421000
+Memory|Desktop RAM|TeamGroup|Delta RGB DDR4 16GB|235000|0
+Memory|Desktop RAM|Black Wolf|DDR4 32GB|320000|0
+Storage|NVMe SSD|WD|Blue SN5100 1TB NVMe|240000|0
+Power and cooling|Coolers|Arctic|MX-4 thermal paste 4g|15000|0
+Power and cooling|Coolers|Thermalright|Trofeo Vision 360 White|245000|0
+Power and cooling|Coolers|ASUS|ROG Strix LC II 360 White|305000|0
+Accessories|Keyboards|Redragon|K617 keyboard|45000|0
+Accessories|Keyboards|Logitech|G512 X keyboard|245000|0
+Accessories|Mice|Logitech|M196 mouse|15000|0
+Accessories|Mice|Logitech|M171 mouse|15000|0
+Accessories|Headsets|Logitech|Astro A10 headset|85000|0
+Networking||Cudy|WU1300S Wi-Fi adapter|0|18000
+Networking||Cudy|GS108D 8-port switch|0|25000
+Networking||Cudy|WR3000 Wi-Fi 6 router|0|55000
+Networking||Tenda|F3 router|25000|0
+Networking||Tenda|AC6 router|33000|0
+Networking||Tenda|AX12 Wi-Fi 6 router|55000|0
+TVs||Hisense|55A61S 55″|650000|0
+TVs||Hisense|65A61Q 65″|950000|0
+TVs||Hisense|75A6500N 75″|1500000|0`.split("\n").map(l=>{const a=l.split("|");return{c:a[0],t:a[1],b:a[2],n:a[3],p:["Global Iraq","AL-NABAA"].map((x,i)=>[x,+a[4+i]]).filter(o=>o[1]).sort((x,y)=>x[1]-y[1])}});
+P.forEach(p=>{p.c={"Graphics cards":"Graphics Cards",Memory:"Memory (RAM)",Storage:"SSD"}[p.c]||(p.c==="Power and cooling"?(/paste/.test(p.n)?"Thermal Paste & Pads":"CPU Coolers"):p.c==="Accessories"?(p.t==="Headsets"?"Headsets & Earphones":p.t):p.c==="Networking"?(/switch/.test(p.n)?"Network Switches":/router/.test(p.n)?"Routers, Mesh & Access Points":"Network Cards & Adapters"):p.c)});
+const $=i=>document.getElementById(i),f=n=>n.toLocaleString("en-US")+" IQD";
+let cat="",sub="",tab="Home";
+const typ=p=>Math.round(p.p.reduce((a,o)=>a+o[1],0)/p.p.length/250)*250,off=p=>typ(p)-p.p[0][1];
+function hist(){return "<p>Price history starts once prices update automatically.</p>"}
+function nav(){$("tabs").innerHTML="";['Home','Categories','Deals','Saved','Stores'].forEach(t=>{const b=document.createElement("button");b.textContent=t;b.setAttribute("aria-pressed",t===tab);b.onclick=()=>{tab=t;if(t==="Home")cat=sub="";show();scrollTo(0,0)};$("tabs").append(b)})}
+$("b").innerHTML='<option value="">All brands</option>'+[...new Set(P.map(p=>p.b))].sort().map(b=>`<option>${b}</option>`).join("");
+function chips(el,list,cur,pick){el.innerHTML="";el.hidden=!list.length;["",...list].forEach(x=>{const b=document.createElement("button");b.textContent=x||"All";b.setAttribute("aria-pressed",x===cur);b.onclick=()=>pick(x);el.append(b)})}
+const X={"AMD Ryzen 7 7800X3D (box)":{"Global Iraq":[0,0,500000]},"MSI RTX 5070 Shadow 2X OC 12GB":{"Global Iraq":["MSI GeForce RTX™ 5070 SHADOW 2X OC - 12GB","msi-geforce-rtx-5070-shadow-2x-oc-12gb"],"AL-NABAA":["MSI GeForce RTX 5070 12G SHADOW 2X OC","msi-geforce-rtx-5070-12g-shadow-2x-oc-nvidia-blackwell-12gb-gddr7-6144-cuda-cores-2557-mhz-boost-4k-8k-support-hdmi-2-1b-displayport-2-1b",1739000]},
+"MSI RTX 5050 Shadow 2X OC 8GB":{"Global Iraq":["MSI GeForce RTX 5050 SHADOW 2X OC - 8GB","msi-geforce-rtx-5050-shadow-2x-oc-8gb"],"AL-NABAA":["MSI GeForce RTX 5050 8G SHADOW 2X OC","msi-geforce-rtx-5050-8g-shadow-2x-oc-2560-cuda-cores-20-gbps-gddr6-boost-2617-mhz-dual-fan-pcie-5-0-130-w"]},
+"MSI RTX 5060 Gaming OC 8GB (check version)":{"Global Iraq":["MSI GeForce RTX 5060 GAMING OC - 8GB","msi-geforce-rtx-5060-gaming-oc-8gb"],"AL-NABAA":["MSI GeForce RTX 5060 8G GAMING OC V1","msi-geforce-rtx-5060-8g-gaming-oc-v1-graphics-card-8gb-gddr7-128-bit-3840-cuda-cores-2587mhz-boost-pcie-5-0-twin-frozr-10-dlss-4-5-3-displayport-2-1b-hdmi-2-1b-8k-support"]},
+"MSI RTX 5070 Ventus 2X OC 12GB":{"AL-NABAA":[0,0,1756000]},"Sapphire Pulse RX 9060 XT 16GB":{"Global Iraq":[0,0,965000]}};
+// chip: cores, memory type, bus, power, PSU
+const S={"RTX 3060":[3584,"GDDR6","192-bit","170 W","550 W"],"RTX 5050":[2560,"GDDR6","128-bit","130 W","550 W"],"RTX 5060":[3840,"GDDR7","128-bit","145 W","550 W"],"RTX 5060 Ti":[4608,"GDDR7","128-bit","180 W","600 W"],"RTX 5070":[6144,"GDDR7","192-bit","250 W","650–750 W"],"RTX 5070 Ti":[8960,"GDDR7","256-bit","300 W","750 W"],"RTX 5080":[10752,"GDDR7","256-bit","360 W","850 W"],"RTX 5090":[21760,"GDDR7","512-bit","575 W","1000 W"],"RX 9060 XT":[2048,"GDDR6","128-bit","150 W","450 W"],"RX 9070":[3584,"GDDR6","256-bit","220 W","650 W"],"RX 9070 XT":[4096,"GDDR6","256-bit","304 W","750 W"]};
+const chipOf=p=>(p.n.match(/GT \d+|RX \d+( XT)?|RTX (PRO|A)?\d+( Ti)?( Ada)?/)||[""])[0];
+const favs=()=>{try{return JSON.parse(localStorage.getItem("fav"))||[]}catch(e){return[]}};
+let y=0,opened=false;
+function route(){
+const m=location.hash.match(/^#item-(\d+)$/),p=m&&P[m[1]];
+$("home").hidden=!!p;$("tabs").hidden=!!p;$("pg").hidden=!p;
+if(!p){show();scrollTo(0,y);return}
+const name=p.b+" "+p.n,x=X[name]||{},chip=chipOf(p),sp=p.c==="Graphics Cards"?S[chip]:undefined,best=p.p[0],many=p.p.length>1,
+url=s=>{const h=(x[s]||[])[1];return(s==="AL-NABAA"?"https://store.alnabaa.com":"https://globaliraq.iq")+(h?"/products/"+h:"/search?q="+encodeURIComponent(p.n.replace(" (check version)","")))},
+was=s=>(x[s]||[])[2],
+info=[["Brand",p.b],["Chip",chip],["Memory",(p.n.match(/\d+GB/)||[])[0]],...(sp?["Cores","Memory type","Memory bus","Power draw","Power supply"].map((k,i)=>[k,sp[i]]):[])].filter(a=>a[1]),
+names=p.p.map(o=>(x[o[0]]||[])[0]).filter(Boolean),
+like=P.filter(q=>q!==p&&q.c===p.c&&(!chip||chipOf(q)===chip)).slice(0,6),
+saved=favs().includes(name);
+$("pg").innerHTML=`<div class="row"><button id="back">← Back</button><button id="fav" aria-pressed="${saved}">${saved?"♥ Saved":"♡ Favorite"}</button></div>
+${p.img?`<img class="hero" src="${p.img}" alt="">`:""}<p>${p.c}</p><h1>${name}</h1><p><strong>${f(best[1])}</strong> at ${best[0]}<br>Prices updated ${updated}</p>
+${many?`<div class="box">Typical price at ${p.p.length} stores is ${f(typ(p))}. The cheapest is ${f(off(p))} below it.</div>`:""}
+<h3>Store prices (${p.p.length})</h3>${p.p.map((o,i)=>`<div class="box${i?"":" best"}"><div class="row"><b>${o[0]}</b><span>${was(o[0])?`<s>${f(was(o[0]))}</s> `:""}<b>${f(o[1])}</b></span></div><small>${(x[o[0]]||[])[0]||name}</small><small>Listed as in stock</small><a class="go" target="_blank" rel="noopener" href="${url(o[0])}">Open ↗</a></div>`).join("")}
+<h3>Price history</h3>${chart(p)}
+<h3>Specifications</h3><div class="g2">${info.map(a=>`<div class="box"><small>${a[0]}</small><b>${a[1]}</b></div>`).join("")}</div>${sp?"<p>Standard figures for this chip, taken from store listings. Check your exact card.</p>":""}
+${names.length?`<h3>How stores name it</h3><ul>${names.map(n=>`<li>${n}</li>`).join("")}</ul>`:""}
+<h3>Compare</h3><select id="cw"><option value="">Choose a product</option>${P.map((q,i)=>q!==p&&q.c===p.c?`<option value="${i}">${q.b} ${q.n}</option>`:"").join("")}</select><div id="cr"></div>
+${like.length?`<h3>Similar products</h3><div class="g2">${like.map(q=>`<a class="box" style="color:inherit;text-decoration:none" href="#item-${P.indexOf(q)}">${q.b} ${q.n}<br><strong>${f(q.p[0][1])}</strong><small>${q.p[0][0]}</small></a>`).join("")}</div>`:""}
+<div class="tabs row"><div><strong>${f(best[1])}</strong><small>${best[0]}</small></div><a class="go" style="margin:0;padding:10px 24px" target="_blank" rel="noopener" href="${url(best[0])}">Go to store ↗</a></div>`;
+$("cw").onchange=e=>{$("cr").innerHTML=e.target.value?table(p,P[e.target.value]):""};
+$("back").onclick=()=>{if(opened)history.back();else location.hash=""};
+$("fav").onclick=()=>{const l=favs(),n=l.includes(name)?l.filter(a=>a!==name):[...l,name];try{localStorage.setItem("fav",JSON.stringify(n))}catch(e){}const t=scrollY;route();scrollTo(0,t)};
+scrollTo(0,0)}
+addEventListener("hashchange",route);
+const opts=(id,all,list)=>$(id).innerHTML=`<option value="">${all}</option>`+[...new Set(list.filter(Boolean))].sort().map(v=>`<option>${v}</option>`).join("");
+const gb=p=>(p.n.match(/\d+GB/)||[""])[0],F=["q","b","s","ch","mem","lo","hi"];
+opts("ch","All chips",P.map(chipOf));opts("mem","Any memory",P.map(gb));
+function table(a,b){const v=x=>[f(x.p[0][1]),x.p[0][0],x.p.length,x.b,gb(x)||"–",(S[chipOf(x)]||["–"])[0]];
+return `<table><tr><th></th><th>${a.b} ${a.n}</th><th>${b.b} ${b.n}</th></tr>${["Price","Cheapest store","Stores","Brand","Memory","Cores"].map((k,i)=>`<tr><td>${k}</td><td>${v(a)[i]}</td><td>${v(b)[i]}</td></tr>`).join("")}</table>`}
+$("bld").onclick=()=>{tab="Categories";show();builder();scrollTo(0,0)};
+function builder(){
+const slots=[["Processor",["Processors"]],["Motherboard",["Motherboards"]],["RAM",["Memory (RAM)"]],["Graphics card",["Graphics Cards"]],["Storage",["SSD","Hard Drives"]],["Power Supplies",["Power Supplies"]],["Case",["PC Cases"]],["Cooler",["CPU Coolers"]],["Monitor",["Monitors"]]];
+let build={};try{build=JSON.parse(localStorage.getItem("build"))||{}}catch(e){}
+const nm=p=>p.b+" "+p.n;
+const save=()=>{try{localStorage.setItem("build",JSON.stringify(build))}catch(e){}const t=scrollY;draw();scrollTo(0,t)};
+const draw=()=>{let total=0,psu="";
+const rows=slots.map(([l,cs])=>{const list=P.filter(p=>cs.includes(p.c)).sort((a,b)=>a.p[0][1]-b.p[0][1]),c=list.find(p=>nm(p)===build[l]);if(c){total+=c.p[0][1];if(S[chipOf(c)])psu=S[chipOf(c)][4]}
+return `<div class="box"><b>${l}</b><select class="wide" data-s="${l}"><option value="">${list.length?"Not chosen":"No parts yet"}</option>${list.map(p=>`<option value="${P.indexOf(p)}"${p===c?" selected":""}>${nm(p)} – ${f(p.p[0][1])}</option>`).join("")}</select>${c?`<small>${c.p[0][0]}</small>`:""}</div>`}).join("");
+$("st").innerHTML=`<button id="up">← Back</button><h2>PC Builder</h2>${rows}<div class="box best"><b>Total</b> <strong>${f(total)}</strong></div>${psu?`<div class="box"><small>Suggested power supply</small><b>${psu}</b></div>`:""}<button class="box wide" id="clr">Clear build</button>`;
+$("up").onclick=show;
+$("st").querySelectorAll("[data-s]").forEach(e=>e.onchange=()=>{build[e.dataset.s]=e.value?nm(P[e.value]):"";save()});
+$("clr").onclick=()=>{build={};save()}};
+draw()}
+function menu(m){
+if(m==="PC Builder"){builder();return}
+if(m==="Deals & price drops"){tab="Deals";show();scrollTo(0,0);return}
+const all=P.map((q,i)=>`<option value="${i}">${q.b} ${q.n}</option>`).join(""),pick=id=>`<select class="wide" id="${id}"><option value="">Choose a product</option>${all}</select>`;
+$("st").innerHTML=`<button id="up">← Back</button><h2>${m}</h2>`+(m==="Compare"?pick("c1")+pick("c2")+'<div id="ct"></div>':m==="Settings"?'<button class="box wide" id="sl">Change language</button><button class="box wide" id="sc">Clear saved products</button>':m==="What's new"?"<ul><li>Full category list</li><li>Saved products and compare</li><li>Arabic language option</li></ul>":"<p>No used or open box items yet.</p>");
+$("up").onclick=show;scrollTo(0,0);
+if(m==="Compare")["c1","c2"].forEach(i=>$(i).onchange=()=>{const a=$("c1").value,b=$("c2").value;$("ct").innerHTML=a&&b?table(P[a],P[b]):""});
+if(m==="Settings"){$("sl").onclick=()=>$("lang").onclick();let armed=false;$("sc").onclick=()=>{if(!armed){armed=true;$("sc").textContent="Tap again to clear";return}try{localStorage.removeItem("fav")}catch(e){}show()}}
+}
+let max=60,updated="December 2026";
+function chart(p){const h=p.h||[];if(h.length<2)return '<div class="box">Only one day of prices so far. The chart and price changes will appear once prices update.</div>';
+const v=h.map(a=>a[1]),hi=Math.max(...v),lo=Math.min(...v);
+return `<div class="box"><svg viewBox="0 0 300 90"><polyline fill="none" stroke="var(--a)" stroke-width="3" points="${v.map((n,i)=>5+i*290/(v.length-1)+","+(hi===lo?45:10+(hi-n)/(hi-lo)*70)).join(" ")}"/></svg>${h.slice(-5).reverse().map(a=>`<small>${a[0]}: ${f(a[1])}</small>`).join("")}</div>`}
+function show(){
+nav();
+const L=["Home","Deals","Saved"].includes(tab);
+["q","cats","subs","o","g","count","bld"].forEach(i=>$(i).style.display=L?"":"none");
+document.querySelector(".f").style.display=L?"":"none";
+$("st").hidden=L;
+if(!L){const C=tab==="Categories",row=(k,n,d="data-k")=>`<button class="line" ${d}="${k}"><span>${k}</span><small>${n} ›</small></button>`,num=t=>P.filter(t).length;
+$("st").innerHTML=C?`<h2>Categories</h2><div class="box">${["PC Builder","Deals & price drops","Used & open box","Compare","What's new","Settings"].map(k=>row(k,"","data-m")).join("")}</div>`+Object.entries(GR).map(([g,l])=>`<h3>${g}</h3><div class="box">${l.map(k=>row(k,num(p=>p.c===k))).join("")}</div>`).join(""):`<h2>Stores</h2><div class="box">${["Global Iraq","AL-NABAA"].map(k=>row(k,num(p=>p.p.some(o=>o[0]===k)))).join("")}</div>`;
+$("st").querySelectorAll("[data-k]").forEach(e=>e.onclick=()=>{F.forEach(i=>$(i).value="");cat=sub="";if(C)cat=e.dataset.k;else $("s").value=e.dataset.k;tab="Home";show();scrollTo(0,0)});
+$("st").querySelectorAll("[data-m]").forEach(e=>e.onclick=()=>menu(e.dataset.m));return}
+const cb=$("cats");cb.innerHTML="";cb.hidden=!cat;
+if(cat){const x=document.createElement("button");x.innerHTML=`<span>${cat}</span> ✕`;x.onclick=()=>{cat=sub="";show()};cb.append(x)}
+chips($("subs"),tree[cat]||[],sub,x=>{sub=x;show()});
+const [q,b,s,ch,mem,lo,hi]=F.map(i=>$(i).value),saved=favs();
+const list=P.filter(p=>(!cat||p.c===cat)&&(!sub||p.t===sub)&&(!b||p.b===b)&&(!s||p.p.some(o=>o[0]===s))&&(!ch||chipOf(p)===ch)&&(!mem||gb(p)===mem)&&(!lo||p.p[0][1]>=+lo)&&(!hi||p.p[0][1]<=+hi)&&(tab!=="Deals"||off(p)>0)&&(tab!=="Saved"||saved.includes(p.b+" "+p.n))&&(p.b+" "+p.n).toLowerCase().includes(q.toLowerCase()));
+const o=$("o").value||(tab==="Deals"?"off":"");
+if(o)list.sort((a,b)=>o==="lo"?a.p[0][1]-b.p[0][1]:o==="hi"?b.p[0][1]-a.p[0][1]:o==="n"?b.p.length-a.p.length:off(b)-off(a));
+$("count").textContent=list.length+" products";
+$("g").innerHTML="";
+list.slice(0,max).forEach(p=>{const e=document.createElement("button");
+e.innerHTML=`${p.img?`<img src="${p.img}" alt="" loading="lazy">`:""}<span>${p.b} ${p.n}</span><span><small>Best price</small><strong>${f(p.p[0][1])}</strong><small>${p.p[0][0]}, ${p.p.length} store${p.p.length>1?"s":""}</small>${off(p)>0?`<small class="drop">${f(off(p))} below typical</small>`:""}</span>`;
+e.onclick=()=>{y=scrollY;opened=true;location.hash="item-"+P.indexOf(p)};
+$("g").append(e)});
+if(list.length>max){const m=document.createElement("button");m.textContent="Show more";m.onclick=()=>{max+=60;show()};$("g").append(m)}
+if(!list.length)$("g").innerHTML=cat&&!P.some(p=>p.c===cat)?"<p>Nothing here yet.</p>":tab==="Saved"&&!saved.length?"<p>Nothing saved yet. Tap Favorite on a product.</p>":"<p>No products match. Change a filter or the search.</p>";
+}
+[...F,"o"].forEach(i=>$(i).addEventListener("input",show));
+const A={"Categories":"الفئات","Saved":"المحفوظة","All chips":"كل الشرائح","Any memory":"أي سعة","Compare":"مقارنة","Choose a product":"اختر منتج","Price":"السعر","Cheapest store":"أرخص متجر","Nothing saved yet. Tap Favorite on a product.":"لا شيء محفوظ بعد. اضغط المفضلة على أي منتج.","PC prices in Iraq":"أسعار الحاسبات في العراق","Prices copied from both stores in December 2026. They don’t update yet.":"الأسعار منسوخة من المتجرين في كانون الأول 2026 ولا تتحدث بعد.","All":"الكل","Processors":"المعالجات","Graphics cards":"كروت الشاشة","Motherboards":"اللوحات الأم","Memory":"الذاكرة","Storage":"التخزين","Power and cooling":"الطاقة والتبريد","Cases":"الكيسات","Monitors":"الشاشات","Accessories":"الملحقات","Networking":"الشبكات","Intel boards":"لوحات Intel","AMD boards":"لوحات AMD","Desktop RAM":"رام الحاسبة","Laptop RAM":"رام اللابتوب","Hard drives":"الأقراص الصلبة","Power supplies":"مجهزات الطاقة","Coolers":"المبردات","Keyboards":"لوحات المفاتيح","Mice":"الماوسات","Headsets":"السماعات","All brands":"كل الماركات","All stores":"كل المتاجر","Any price":"أي سعر","Up to 1M":"حتى مليون","Up to 2M":"حتى مليونين","Up to 5M":"حتى 5 ملايين","Best match":"الأنسب","Lowest price":"أقل سعر","Highest price":"أعلى سعر","Below typical":"أقل من المعتاد","Most stores":"الأكثر متاجر","Home":"الرئيسية","Deals":"العروض","Stores":"المتاجر","Best price":"أفضل سعر","No products match. Change a filter or the search.":"لا توجد منتجات مطابقة. غيّر الفلتر أو البحث.","← Back":"→ رجوع","♥ Saved":"♥ محفوظ","♡ Favorite":"♡ المفضلة","Prices copied December 2026":"الأسعار منسوخة في كانون الأول 2026","Listed as in stock on 25 Dec":"مذكور كمتوفر يوم 25 كانون الأول","Open ↗":"فتح ↗","Go to store ↗":"اذهب للمتجر ↗","Price history":"سجل الأسعار","Only one day of prices so far. The chart and price changes will appear once prices update.":"لدينا أسعار يوم واحد فقط. سيظهر المخطط وتغيّرات الأسعار بعد تفعيل التحديث.","Specifications":"المواصفات","Brand":"الماركة","Chip":"المعالج الرسومي","Cores":"الأنوية","Memory type":"نوع الذاكرة","Memory bus":"ناقل الذاكرة","Power draw":"استهلاك الطاقة","Power supply":"مجهز الطاقة المطلوب","Standard figures for this chip, taken from store listings. Check your exact card.":"أرقام عامة لهذا المعالج من إعلانات المتاجر. تأكد من مواصفات كارتك.","How stores name it":"أسماؤه في المتاجر","Similar products":"منتجات مشابهة"};
+Object.assign(A,{"PC Components":"مكونات الحاسبة","Graphics Cards":"كروت الشاشة","Processors":"المعالجات","Memory (RAM)":"الرام","Motherboards":"اللوحات الأم","Bundles (Board + CPU)":"حزم (لوحة + معالج)","SSD":"أقراص SSD","Hard Drives":"الأقراص الصلبة","Power Supplies":"مجهزات الطاقة","PC Cases":"الكيسات","CPU Coolers":"مبردات المعالج","Case Fans":"مراوح الكيس","Thermal Paste & Pads":"المعجون الحراري","Case Accessories & Mods":"ملحقات الكيس","Monitors & Peripherals":"الشاشات والملحقات","Keyboards":"لوحات المفاتيح","Mice":"الماوسات","Headsets & Earphones":"السماعات","Keyboard + Mouse Combos":"أطقم كيبورد وماوس","Mouse Pads":"لبادات الماوس","Keyboard & Mouse Accessories":"ملحقات الكيبورد والماوس","Controllers & Wheels":"أذرع التحكم والمقود","Microphones":"المايكروفونات","Webcams":"كاميرات الويب","Speakers":"مكبرات الصوت","Streaming & Capture":"البث والتسجيل","Monitors":"الشاشات","Laptops & PCs":"اللابتوبات والحاسبات","Laptops":"اللابتوبات","Desktop PCs":"الحاسبات المكتبية","Gaming PCs":"حاسبات الألعاب","Tablets & e-Readers":"الأجهزة اللوحية والقارئات","Consoles & Gaming":"الألعاب","Console & Controller Accessories":"ملحقات أجهزة الألعاب","Consoles & Handhelds":"أجهزة الألعاب","Games & Gift Cards":"الألعاب وبطاقات الهدايا","Gaming Chairs":"كراسي الألعاب","Desks & Stands":"المكاتب والحوامل","TV & Home Entertainment":"التلفزيون والترفيه","TVs":"التلفزيونات","Projectors & Screens":"أجهزة العرض","TV Boxes, Receivers & Streaming":"أجهزة البث والرسيفرات","Sound Systems & Home Theater":"أنظمة الصوت","Networking":"الشبكات","Network Switches":"سويجات الشبكة","Routers, Mesh & Access Points":"الراوترات ونقاط الوصول","Network Cards & Adapters":"كروت ومحولات الشبكة","NAS & Storage Servers":"خوادم التخزين","Network Accessories":"ملحقات الشبكة","Printing, Security & Software":"الطباعة والأمان والبرامج","Printers, Scanners & Ink":"الطابعات والماسحات والحبر","3D Printing":"الطباعة ثلاثية الأبعاد","Security Cameras & Smart Home":"كاميرات المراقبة والمنزل الذكي","Software & Licenses":"البرامج والتراخيص","Accessories & More":"ملحقات وأخرى","External Storage & Flash":"التخزين الخارجي والفلاش","Cables, Chargers & Adapters":"الكيبلات والشواحن","Laptop Accessories":"ملحقات اللابتوب","UPS & Power":"أجهزة UPS والطاقة","Other":"أخرى","Deals & price drops":"العروض وانخفاض الأسعار","Used & open box":"المستعمل والمفتوح","What's new":"الجديد","Settings":"الإعدادات","Nothing here yet.":"لا يوجد شيء هنا بعد.","No used or open box items yet.":"لا توجد قطع مستعملة بعد.","Change language":"تغيير اللغة","Clear saved products":"مسح المحفوظات","Tap again to clear":"اضغط مرة ثانية للمسح","Full category list":"قائمة الفئات الكاملة","Saved products and compare":"المحفوظات والمقارنة","Arabic language option":"خيار اللغة العربية"});
+Object.assign(A,{"Build a PC":"اجمع حاسبتك","PC Builder":"تجميع الحاسبة","Processor":"المعالج","Motherboard":"اللوحة الأم","RAM":"الرام","Graphics card":"كرت الشاشة","Case":"الكيس","Cooler":"المبرد","Monitor":"الشاشة","Not chosen":"لم يتم الاختيار","No parts yet":"لا توجد قطع بعد","Total":"المجموع","Suggested power supply":"مجهز الطاقة المقترح","Clear build":"مسح التجميعة"});
+let lang="en";try{lang=localStorage.getItem("lang")||"en"}catch(e){}
+function say(s){const k=s.trim();if(!k)return s;const r=A[k]||k.replace(/^(\d+) products$/,"$1 منتج").replace(/^(.+) below typical$/,"أقل من المعتاد بـ $1").replace(/^Typical price at (\d+) stores is (.+)\. The cheapest is (.+) below it\.$/,"السعر المعتاد في $1 متاجر هو $2. الأرخص أقل منه بـ $3.").replace(/^Store prices \((\d+)\)$/,"أسعار المتاجر ($1)").replace(/^(.+), (\d+) stores?$/,"$1، عدد المتاجر: $2").replace(/^at (.+)$/,"في $1").replace("(check version)","(تأكد من الإصدار)").replace(/^Prices updated (.+)$/,"آخر تحديث للأسعار: $1").replace(/IQD/g,"د.ع");return s.replace(k,()=>r)}
+function tr(){const ar=lang==="ar";document.documentElement.lang=lang;document.documentElement.dir=ar?"rtl":"ltr";const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.parentNode.nodeName==="SCRIPT")continue;n.en??=n.nodeValue;const v=ar?say(n.en):n.en;if(n.nodeValue!==v)n.nodeValue=v}$("q").placeholder=ar?"ابحث عن منتج":"Search products";$("lo").placeholder=ar?"أقل سعر":"Min price";$("hi").placeholder=ar?"أعلى سعر":"Max price";const l=ar?"English":"عربي";if($("lang").textContent!==l)$("lang").textContent=l}
+$("lang").onclick=()=>{lang=lang==="ar"?"en":"ar";try{localStorage.setItem("lang",lang)}catch(e){}tr()};
+Object.assign(A,{"Show more":"عرض المزيد","Listed as in stock":"مذكور كمتوفر"});
+show();
+route();
+tr();
+fetch("data.json",{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+P.length=0;P.push(...d.items);for(const k in X)delete X[k];Object.assign(X,d.x);updated=d.updated;
+document.querySelector("#home p").textContent="Prices updated "+updated;
+opts("b","All brands",P.map(p=>p.b));opts("ch","All chips",P.map(chipOf));opts("mem","Any memory",P.map(gb));
+show();route()}).catch(()=>{});
+new MutationObserver(tr).observe(document.body,{childList:true,subtree:true});
+</script>
+</body>
+</html>
